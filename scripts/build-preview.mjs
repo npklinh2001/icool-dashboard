@@ -76,7 +76,7 @@ ${body}
     .relative(path.dirname(guideFile), path.join(root, 'docs'))
     .replaceAll('\\', '/');
   const guide = page(
-    'Hướng dẫn sử dụng · ICOOL RASA TACO Dashboard Map · Xem trước',
+    'Hướng dẫn sử dụng · ICOOL GROUP · Bản đồ phân tích · Xem trước',
     `<main class="guide-page">
 <div class="guide-inner">
 <header class="guide-head">
@@ -102,7 +102,7 @@ ${body}
   await writeFile(
     outFile,
     page(
-      'ICOOL RASA TACO Dashboard Map · Xem trước',
+      'ICOOL GROUP · Bản đồ phân tích · Xem trước',
       `<div id="root"></div>\n<script>${js.replace(/<\/script/gi, '<\\/script')}</script>`,
     ),
   );

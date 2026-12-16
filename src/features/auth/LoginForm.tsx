@@ -60,7 +60,7 @@ export function LoginForm() {
           <rect x="17" y="3" width="4" height="18" rx="1" />
         </svg>
       </div>
-      <h1>ICOOL RASA TACO</h1>
+      <h1>ICOOL GROUP</h1>
       <p className="login-sub">Đăng nhập bằng App Icool Staff để xem</p>
       <label className="login-field">
         Tên đăng nhập

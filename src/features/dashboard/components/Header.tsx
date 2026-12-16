@@ -5,7 +5,6 @@ import { StrokeIcon } from './Icons';
 
 const STATUS_COLORS: Record<ReportStatus, string> = {
   live: 'var(--live)',
-  building: 'var(--building)',
   proposed: 'var(--proposed)',
   noplan: 'var(--noplan)',
 };
@@ -25,8 +24,8 @@ interface HeaderProps {
 
 const SUPPORT_REQUEST_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLScc4eT3XEch2zEJpbmhF7lJfzQiGAi9UDt-RPyIuEoGHxGpCg/viewform?usp=dialog';
-const PROGRESS_TRACKING_URL =
-  'https://docs.google.com/spreadsheets/d/1K4YDeo5Yh9R05r5p9oNKDKHIGfECtDl5UhoO1V4QFQw/edit?usp=sharing';
+const PERFORMANCE_REPORT_URL =
+  'https://app.powerbi.com/Redirect?action=OpenApp&appId=142d12c3-73f7-4732-a5b9-1fed89812022&ctid=b9f86305-291b-4050-9c47-58ac594b81f3&experience=power-bi';
 
 const STATUS_ORDER =Object.keys(STATUS_LABELS) as ReportStatus[];
 
@@ -35,7 +34,7 @@ export function Header(props: HeaderProps) {
   return (
     <header>
       <div className="brand">
-        <h1>ICOOL RASA TACO · Bản đồ Dashboard</h1>
+        <h1>ICOOL GROUP · Bản đồ phân tích</h1>
         <p>Cấu trúc báo cáo &amp; KPI đề xuất theo Khối — Team Data</p>
       </div>
       <div className="stats">
@@ -128,16 +127,15 @@ export function Header(props: HeaderProps) {
         </a>
         <a
           className="btn"
-          title="Theo dõi tiến độ công việc"
-          href={PROGRESS_TRACKING_URL}
+          title="Báo cáo hiệu suất"
+          href={PERFORMANCE_REPORT_URL}
           target="_blank"
           rel="noopener noreferrer"
         >
           <StrokeIcon>
-            <rect x="4" y="3" width="16" height="18" rx="2" />
-            <path d="m8 8 1.5 1.5L12 7M8 14l1.5 1.5L12 13M14.5 8.5H16M14.5 14.5H16" />
+            <path d="M4 20h16M7 16v-4M12 16V8M17 16v-7" />
           </StrokeIcon>
-          <span className="lbl">Tiến độ</span>
+          <span className="lbl">Hiệu suất</span>
         </a>
         <button className="btn icon" title="Đổi giao diện sáng/tối" onClick={props.onToggleTheme}>
           <StrokeIcon>

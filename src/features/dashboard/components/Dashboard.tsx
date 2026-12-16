@@ -24,13 +24,13 @@ interface DashboardProps {
 
 const EMPTY_SET: ReadonlySet<string> = new Set();
 
-// By default only the first "khoi" is expanded
+// By default every "khoi" starts collapsed
 function initialCollapsedIds(root: TreeNode): Set<string> {
-  return new Set(root.children.slice(1).map((khoi) => khoi.id));
+  return new Set(root.children.map((khoi) => khoi.id));
 }
 
 function countByStatus(leaves: TreeNode[]): Record<ReportStatus, number> {
-  const counts: Record<ReportStatus, number> = { live: 0, building: 0, proposed: 0, noplan: 0 };
+  const counts: Record<ReportStatus, number> = { live: 0, proposed: 0, noplan: 0 };
   leaves.forEach((leaf) => (counts[leaf.status] += 1));
   return counts;
 }
@@ -62,7 +62,6 @@ export function Dashboard({ data, userName }: DashboardProps) {
   const byId = useMemo(() => indexById(root), [root]);
   const leaves = useMemo(() => collectLeaves(root), [root]);
   const statusCounts = useMemo(() => countByStatus(leaves), [leaves]);
-  const usedStatuses = useMemo(() => new Set(leaves.map((leaf) => leaf.status)), [leaves]);
 
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => initialCollapsedIds(root));
   const [query, setQuery] = useState('');
@@ -211,7 +210,7 @@ export function Dashboard({ data, userName }: DashboardProps) {
           );
         })}
       </Canvas>
-      <Legend usedStatuses={usedStatuses} />
+      <Legend />
       <div className="hint">
         Kéo để di chuyển · Cuộn để phóng to · Bấm Khối để mở/thu gọn · Bấm báo cáo để xem KPI
       </div>

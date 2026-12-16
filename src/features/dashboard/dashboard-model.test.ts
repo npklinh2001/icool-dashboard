@@ -15,7 +15,13 @@ const source: SourceNode = {
       status: 'live',
       children: [
         { name: 'Doanh thu', kpis: ['Tỉ lệ A', { t: 'B', hl: true }], viewers: 'Ban Giám đốc' },
-        { name: 'Nhóm', children: [{ name: 'Báo cáo con', status: 'building' }] },
+        {
+          name: 'Nhóm',
+          children: [
+            { name: 'Báo cáo con', status: 'noplan' },
+            { name: 'Có link', status: 'proposed', url: 'https://example.com' },
+          ],
+        },
       ],
     },
     {
@@ -37,7 +43,12 @@ describe('buildTree', () => {
 
   it('should_prefer_own_status_when_leaf_defines_one', () => {
     const leaf = collectLeaves(root).find((l) => l.name === 'Báo cáo con');
-    expect(leaf?.status).toBe('building');
+    expect(leaf?.status).toBe('noplan');
+  });
+
+  it('should_mark_live_when_leaf_has_a_dashboard_link', () => {
+    const leaf = collectLeaves(root).find((l) => l.name === 'Có link');
+    expect(leaf?.status).toBe('live');
   });
 
   it('should_default_to_proposed_when_no_status_is_inherited', () => {
@@ -57,7 +68,7 @@ describe('buildTree', () => {
   });
 
   it('should_assign_unique_ids_when_building', () => {
-    expect(byId.size).toBe(7);
+    expect(byId.size).toBe(8);
   });
 });
 

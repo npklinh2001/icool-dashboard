@@ -13,7 +13,6 @@
   --shadow: 0 1px 2px rgba(20, 20, 30, 0.06), 0 4px 14px rgba(20, 20, 30, 0.06);
   --shadow-hi: 0 2px 4px rgba(20, 20, 30, 0.08), 0 10px 28px rgba(20, 20, 30, 0.12);
   --live: #1f9d63;
-  --building: #d98a0b;
   --proposed: #3b5bdb;
   --noplan: #8b8d95;
   --hl-bg: #fff3bf;
@@ -37,7 +36,6 @@
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
     --shadow-hi: 0 2px 4px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.4);
     --live: #3ccf8e;
-    --building: #f0b03d;
     --proposed: #7b93ff;
     --noplan: #7c808b;
     --hl-bg: #3d3310;
@@ -61,7 +59,6 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
   --shadow-hi: 0 2px 4px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.4);
   --live: #3ccf8e;
-  --building: #f0b03d;
   --proposed: #7b93ff;
   --noplan: #7c808b;
   --hl-bg: #3d3310;
@@ -456,10 +453,6 @@ header {
 .dot.live {
   background: var(--live);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 22%, transparent);
-}
-.dot.building {
-  background: var(--building);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--building) 22%, transparent);
 }
 .dot.proposed {
   background: var(--proposed);

@@ -11,7 +11,7 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: 'ICOOL RASA TACO Dashboard Map',
+  title: 'ICOOL GROUP · Bản đồ phân tích',
   description: 'Cấu trúc báo cáo và KPI đề xuất theo Khối',
 };
 

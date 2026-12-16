@@ -1,4 +1,4 @@
-export type ReportStatus = 'live' | 'building' | 'proposed' | 'noplan';
+export type ReportStatus = 'live' | 'proposed' | 'noplan';
 
 export type IconName =
   'chart' | 'users' | 'truck' | 'wrench' | 'shield' | 'cap' | 'cpu' | 'wallet' | 'scale' | 'grid';

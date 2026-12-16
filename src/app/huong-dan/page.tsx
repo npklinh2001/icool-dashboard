@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth/session';
 
 export const metadata: Metadata = {
-  title: 'Hướng dẫn sử dụng · ICOOL RASA TACO Dashboard Map',
+  title: 'Hướng dẫn sử dụng · ICOOL GROUP · Bản đồ phân tích',
 };
 
 // Always evaluated per request so the session cookie is checked every time

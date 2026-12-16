@@ -2,7 +2,6 @@ import type { ReportStatus } from './types';
 
 export const STATUS_LABELS: Record<ReportStatus, string> = {
   live: 'Đang hoạt động',
-  building: 'Đang xây dựng',
   proposed: 'Đã đề xuất',
   noplan: 'Chưa có kế hoạch',
 };

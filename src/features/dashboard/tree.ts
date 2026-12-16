@@ -22,7 +22,9 @@ export function buildTree(source: SourceNode): TreeNode {
     inheritedStatus: SourceNode['status'],
   ): TreeNode => {
     const children = raw.children ?? [];
-    const status = raw.status ?? inheritedStatus;
+    // A report that already has a dashboard link is live, whatever the data says
+    const hasDashboard = children.length === 0 && Boolean(raw.url);
+    const status = hasDashboard ? 'live' : (raw.status ?? inheritedStatus);
     const node: TreeNode = {
       id: `n${nextId++}`,
       depth,

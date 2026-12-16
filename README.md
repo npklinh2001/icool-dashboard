@@ -1,4 +1,4 @@
-# ICOOL RASA TACO Dashboard Map
+# ICOOL GROUP · Bản đồ phân tích
 
 Next.js (App Router) dashboard map protected by a login backed by SQL Server (table `dbo.NhanVien2`).
 
